@@ -42,8 +42,10 @@ public class TabletsPage {
 
     /** Clicks the product whose title contains the given partial name. */
     public void clickProduct(String partialName) {
-        List<WebElement> products = wait.until(
-                ExpectedConditions.presenceOfAllElementsLocatedBy(productTitles));
+        List<WebElement> products = wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(productTitles));
+        if (products.isEmpty()) {
+            throw new RuntimeException("No products found on Tablets page");
+        }
         for (WebElement p : products) {
             if (p.getText().toLowerCase().contains(partialName.toLowerCase())) {
                 try {
